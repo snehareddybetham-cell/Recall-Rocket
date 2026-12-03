@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecallRocket | Launch your memory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="logo">🚀</span> RecallRocket</a>
+    <nav>
+      <button class="nav active" data-view="dashboard">Dashboard</button>
+      <button class="nav" data-view="courses">Courses</button>
+      <button class="nav" data-view="tests">Tests</button>
+      <button class="nav" data-view="leaderboard">Leaderboard</button>
+      <button class="nav" data-view="curve">Forgetting curve</button>
+    </nav>
+    <div class="tools"><span class="streak">🔥 Streak <b id="streak">0</b></span><button id="themeBtn" class="outline">Dark mode</button></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Launch your <span>memory.</span></h1>
+      <p class="muted">Small reviews today. Stronger memories tomorrow.</p></div>
+      <button class="primary" id="newCardBtn">＋ New flashcard</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Cards in your deck</span><strong id="totalCards">5</strong></article>
+      <article class="stat"><span>Due for review</span><strong id="dueCards">5</strong></article>
+      <article class="stat"><span>Known cards</span><strong id="knownCards">0</strong></article>
+    </section>
+
+    <section id="dashboard" class="view">
+      <div class="section-head"><div><p class="eyebrow">DAILY PRACTICE</p><h2>Today's review</h2></div><span class="pill" id="progress">0 / 5 completed</span></div>
+      <div class="study-card" id="studyCard">
+        <div class="card-top"><span class="pill">FLASHCARD</span><span id="cardNumber">CARD 1</span></div>
+        <div class="card-content"><p class="eyebrow" id="cardLabel">QUESTION</p><h2 id="cardText">What is spaced repetition?</h2><p class="muted" id="answerText" hidden>Reviewing information at increasing time intervals to improve long-term memory.</p></div>
+        <div class="card-actions"><button class="outline" id="flipBtn">Show answer ↻</button><div id="ratings" hidden><button class="rate" data-score="1">Again</button><button class="rate" data-score="3">Hard</button><button class="rate" data-score="4">Good</button><button class="rate" data-score="5">Easy</button></div></div>
+      </div>
+      <div class="section-head deck-head"><div><p class="eyebrow">YOUR LIBRARY</p><h2>My flashcards</h2></div></div>
+      <div class="deck" id="deck"></div>
+    </section>
+
+    <section id="courses" class="view hidden"><h2>Courses</h2><p class="muted">Organize flashcards by subject. Create a new card to start building your course deck.</p><div class="placeholder">📚 Your study subjects will appear here.</div></section>
+    <section id="tests" class="view hidden"><h2>Practice tests</h2><p class="muted">Use your flashcards for quick self-testing and recall practice.</p><div class="placeholder">📝 Test mode is ready for your next study session.</div></section>
+    <section id="leaderboard" class="view hidden"><h2>Campus leaderboard</h2><p class="muted">A sample leaderboard layout. Connect a backend to show real student rankings.</p><div class="placeholder">🏆 Rankings will appear here when connected to a shared database.</div></section>
+    <section id="curve" class="view hidden"><h2>Forgetting curve</h2><p class="muted">Regular review helps strengthen recall over time.</p><div class="curve"><div class="curve-line"></div><span>Time →</span><b>Memory retention</b></div></section>
+  </main>
+
+  <dialog id="cardDialog">
+    <form method="dialog" id="cardForm">
+      <h2>Create a flashcard</h2>
+      <label>Question<input id="questionInput" required maxlength="120" placeholder="Enter a question"></label>
+      <label>Answer<textarea id="answerInput" required maxlength="300" placeholder="Enter the answer"></textarea></label>
+      <div class="dialog-actions"><button class="outline" value="cancel">Cancel</button><button class="primary" id="saveCardBtn" value="default">Save card</button></div>
+    </form>
+  </dialog>
+  <footer>RecallRocket · MemoryMint Marathon · Built for better learning</footer>
+  <script src="script.js"></script>
+</body>
+</html>
